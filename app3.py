@@ -6,12 +6,13 @@ from datetime import datetime
 # Page Configuration
 st.set_page_config(page_title="My Stock Tracker", layout="wide")
 
-# 1. Added a rainbow effect to the main title
+# Main title
 st.title("📈 :rainbow[Daily Stock Tracker]")
 st.write("Automatically fetching the last 15 trading days of Open, High, Low, Close, Volume, and Latest News.")
 
-# Dictionary of requested stocks and their NSE Yahoo Finance tickers
+# Complete dictionary of requested stocks and their Yahoo Finance tickers
 stocks = {
+    # Original List
     "Paras Defence & Space Tech": "PARAS.NS",
     "Data Patterns India": "DATAPATTNS.NS",
     "PTC Industries": "PTCIL.NS",
@@ -19,7 +20,18 @@ stocks = {
     "Vedanta Ltd": "VEDL.NS",
     "Multi Commodity Exchange (MCX)": "MCX.NS",
     "NMDC Ltd": "NMDC.NS",
-    "IFCI Ltd": "IFCI.NS"
+    "IFCI Ltd": "IFCI.NS",
+    
+    # New Additions
+    "Pro Fin Capital": "511557.BO",
+    "Bartronics India Ltd (ASMS)": "ASMS.NS",
+    "Goldstar Power": "GOLDSTAR.NS",
+    "Zee Media": "ZEEMEDIA.NS",
+    "Cella Space Limited": "532701.BO",
+    "KPIT Technologies": "KPITTECH.NS",
+    "JBM Auto Ltd": "JBMA.NS", 
+    "SPML Infra Ltd": "SPMLINFRA.NS", 
+    "KNR Constructions": "KNRCON.NS"
 }
 
 # Function to fetch and process data
@@ -47,7 +59,6 @@ for index, (company_name, ticker) in enumerate(stocks.items()):
     col = cols[index % 2]
     
     with col:
-        # 2. Made the company names blue to stand out
         st.subheader(f":blue[{company_name}] ({ticker})")
         
         df, news = get_stock_data(ticker)
@@ -63,13 +74,13 @@ for index, (company_name, ticker) in enumerate(stocks.items()):
                 delta=f"{pct_change:.2f}%"
             )
             
-            # 3. Added Pandas Styling for Table Heatmaps
+            # Pandas Styling for Table Heatmaps
             styled_df = df.style.background_gradient(subset=['Close'], cmap='Blues') \
                                 .background_gradient(subset=['Volume'], cmap='Purples')
             
             st.dataframe(styled_df, use_container_width=True)
             
-            # 4. Dynamic Chart Colors (Green for positive, Red for negative)
+            # Dynamic Chart Colors
             chart_color = "#00FF00" if pct_change >= 0 else "#FF0000"
             st.line_chart(df['Close'], height=200, color=chart_color)
             
